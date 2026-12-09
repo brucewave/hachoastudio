@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="Khám phá các bộ phim, lưu tập yêu thích và xem phim từ Hắc Hoá Studio.">
+  <title>Hắc Hoá Studio | Khám phá phim hay</title>
+  <link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#catalog">Đến danh sách phim</a>
+<header class="header">
+  <a class="brand" href="./" aria-label="Hắc Hoá Studio — Trang chủ"><img src="assets/logo.png" alt="Logo Hắc Hoá Studio"><span>HẮC HOÁ <b>STUDIO</b></span></a>
+  <a class="page-badge" href="https://www.facebook.com/hachoastudio/" target="_blank" rel="noopener noreferrer"><span></span> Fanpage chính thức</a>
+  <div class="header-actions">
+    <button class="icon-btn mobile-filter" id="filter-toggle" aria-label="Mở bộ lọc thể loại" aria-expanded="false" data-icon="sliders"></button>
+    <button class="icon-btn" id="history-button" aria-label="Lịch sử xem" title="Lịch sử xem" data-icon="history"></button>
+    <a class="small-btn youtube" href="https://www.youtube.com/@HacHoaStudio1" target="_blank" rel="noopener noreferrer"><span data-icon="youtube"></span><span>YouTube</span></a>
+    <a class="small-btn primary" href="https://www.facebook.com/hachoastudio/reels/" target="_blank" rel="noopener noreferrer"><span class="facebook-icon">f</span><span>Facebook</span></a>
+    <button class="small-btn profile-button" id="profile-button"><span data-icon="user"></span><span id="profile-label">Tài khoản</span></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Bộ lọc thể loại">
+    <h2><span data-icon="sliders"></span> THỂ LOẠI PHIM</h2>
+    <div class="genre-list" id="genres"></div>
+    <div class="sidebar-foot"><img src="assets/logo.png" alt=""><span>Hắc Hoá Studio<small>Cùng bạn trong từng thước phim</small></span></div>
+  </aside>
+  <main id="catalog">
+    <div class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="Tìm kiếm phim, tập phim, nội dung…" aria-label="Tìm kiếm phim"><kbd>/</kbd></div>
+    <nav class="type-tabs" aria-label="Loại phim" id="type-tabs"></nav>
+    <div class="toolbar">
+      <div class="capture-actions"><button id="capture" class="small-btn"><span data-icon="camera"></span>Chụp 3×3</button><button id="capture-options" class="small-btn subtle">Tùy chọn</button></div>
+      <label class="sort"><span data-icon="sliders"></span><span>Sắp xếp:</span><select id="sort" aria-label="Sắp xếp phim"><option value="newest">Mới nhất trên trang</option><option value="popular">Lượt xem cao nhất</option><option value="oldest">Cũ nhất trên trang</option><option value="name">Tên phim A – Z</option></select><span class="select-chevron" data-icon="chevron"></span></label>
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+    </div>
+    <div class="filter-status" id="filter-status" hidden></div>
+    <section class="movie-grid" id="movie-grid" aria-label="Danh sách phim"></section>
+    <div class="empty-state" id="empty" hidden><span data-icon="film"></span><h2>Chưa có phim ở đây</h2><p id="empty-text">Thử tìm một tên phim khác hoặc thay đổi bộ lọc.</p><button class="small-btn primary" id="reset">Xem tất cả phim</button></div>
+    <footer class="footer"><img src="assets/logo.png" alt=""><strong>HẮC HOÁ STUDIO</strong><p>Mỗi thước phim, một thế giới.</p><div><a href="https://www.facebook.com/hachoastudio/reels/" target="_blank" rel="noopener noreferrer">Facebook</a><span>·</span><a href="https://www.youtube.com/@HacHoaStudio1" target="_blank" rel="noopener noreferrer">YouTube</a></div></footer>
+  </main>
+</div>
+<nav class="bottom-nav" aria-label="Điều hướng chính"><button data-nav="home" class="active"><span data-icon="film"></span><span>Phim hay</span></button><button data-nav="history"><span data-icon="history"></span><span>Đã xem</span></button><button data-nav="saved"><span data-icon="heart"></span><span>Đã lưu</span></button><a href="https://www.facebook.com/hachoastudio/" target="_blank" rel="noopener noreferrer"><span data-icon="users"></span><span>Cộng đồng</span></a></nav>
+<a class="floating-contact" href="https://www.facebook.com/hachoastudio/" target="_blank" rel="noopener noreferrer" aria-label="Ghé thăm fanpage Hắc Hoá Studio"><img src="assets/logo.png" alt=""><span>Đàm đạo</span></a>
+<dialog id="movie-dialog" class="movie-dialog" aria-labelledby="movie-title"></dialog>
+<dialog id="utility-dialog" class="utility-dialog" aria-labelledby="utility-title"></dialog>
+<div id="toast" role="status" class="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
