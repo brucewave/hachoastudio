@@ -3,5 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.mjs", "check": "node --check app.js && node --check data.js && node --check server.mjs" }
+  "scripts": {
+    "start": "node scripts/local-server.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/local-server.mjs --dist",
+    "check": "node --check app.js && node --check data.js && node --check scripts/local-server.mjs && node --check scripts/build.mjs"
+  }
 }

@@ -35,7 +35,9 @@ Video được giữ dưới dạng liên kết mở Facebook, không tải hay 
 | `app.js` | Tìm kiếm, bộ lọc, yêu thích, chi tiết phim, xuất ảnh |
 | `data.js` | Danh mục phim, thể loại và link từng tập |
 | `assets/` | Logo và ảnh bìa phim |
-| `server.mjs` | HTTP server phục vụ bản local trên loopback |
+| `scripts/local-server.mjs` | HTTP server phục vụ bản local trên loopback |
+| `scripts/build.mjs` | Đóng gói các file công khai vào `dist/` |
+| `vercel.json` | Cấu hình Vercel phục vụ website tĩnh |
 
 Kiểm tra cú pháp JavaScript:
 
@@ -44,3 +46,16 @@ npm run check
 ```
 
 Xem `README.txt` để biết thêm ghi chú về dữ liệu nguồn.
+
+## Triển khai Vercel
+
+`vercel.json` chọn preset **Other** (`framework: null`), chạy `npm run build` và phục vụ thư mục `dist/`. Không chạy server local trên Vercel và không tạo serverless function cho trang chủ.
+
+Build và xem thử đúng các file sẽ được triển khai:
+
+```sh
+npm run build
+npm run preview
+```
+
+Server local chỉ nằm trong `scripts/` để tránh bị tự nhận diện làm entrypoint backend khi import repo. Thư mục build chỉ chứa HTML, CSS, JavaScript trình duyệt và ảnh; các script local và file cấu hình không được đưa vào nội dung công khai.
