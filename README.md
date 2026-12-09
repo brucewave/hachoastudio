@@ -23,6 +23,7 @@ Mở **http://localhost:5173**. Trên Windows có thể nhấp đúp `start-loca
 - Lưu yêu thích, lịch sử mở tập và biệt danh trên trình duyệt đang dùng.
 - Chia sẻ link chi tiết và xuất ảnh danh sách phim 3×3.
 - Bố cục thích ứng với máy tính và điện thoại; phím `/` để tìm kiếm, `Esc` để đóng hộp thoại.
+- Mục **Yêu cầu dịch phim** hiển thị ở đầu trang và thanh điều hướng dưới, khách không cần đăng nhập. Form cho nhập tên phim, link, ghi chú và chọn tối đa 3 ảnh JPG/PNG/WebP (5 MB mỗi ảnh), có xem trước và chỉnh sửa. Đây là giao diện thử: chưa gửi yêu cầu hoặc ảnh tới máy chủ và không lưu lại sau khi tải lại trang.
 
 Video được giữ dưới dạng liên kết mở Facebook, không tải hay nhúng video. Dữ liệu phim và lượt xem hiện là dữ liệu nhập sẵn, chưa tự đồng bộ từ Facebook. Hồ sơ và danh sách đã lưu dùng `localStorage`, chưa có đăng nhập hoặc đồng bộ tài khoản qua máy chủ.
 
@@ -33,6 +34,7 @@ Video được giữ dưới dạng liên kết mở Facebook, không tải hay 
 | `index.html` | Cấu trúc trang và các liên kết thương hiệu |
 | `styles.css` | Giao diện và bố cục responsive |
 | `app.js` | Tìm kiếm, bộ lọc, yêu thích, chi tiết phim, xuất ảnh |
+| `requests.js` | Form yêu cầu dịch phim và xem trước ảnh trên trình duyệt |
 | `data.js` | Danh mục phim, thể loại và link từng tập |
 | `assets/` | Logo và ảnh bìa phim |
 | `scripts/local-server.mjs` | HTTP server phục vụ bản local trên loopback |

@@ -1,7 +1,10 @@
 import { movies, genres, sourcePage } from './data.js';
+import './requests.js';
 
 const $ = s => document.querySelector(s);
 const icons = {
+  request:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5M18 2v8M14 6h8"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
   search:'<circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 4.5 4.5"/>',
   sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v6M16 9v6M10 15v6"/>',
   heart:'<path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/>',
@@ -95,7 +98,7 @@ $('#search').addEventListener('input',e=>{state.query=e.target.value;render();})
 $('#sort').addEventListener('change',e=>{state.sort=e.target.value;render();});
 $('#history-button').addEventListener('click',()=>setSection('history'));
 $('#filter-toggle').addEventListener('click',()=>{$('#sidebar').classList.toggle('open');$('#filter-toggle').setAttribute('aria-expanded',String($('#sidebar').classList.contains('open')));});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!movieDialog.open&&!utility.open){e.preventDefault();$('#search').focus();}if(e.key==='Escape'){$('#sidebar').classList.remove('open');$('#filter-toggle').setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#search').focus();}if(e.key==='Escape'){$('#sidebar').classList.remove('open');$('#filter-toggle').setAttribute('aria-expanded','false');}});
 function updateProfile(){ $('#profile-label').textContent=profile||'Tài khoản'; }
 $('#profile-button').addEventListener('click',()=>{
   utility.innerHTML=`<button class="close-dialog" data-close aria-label="Đóng hồ sơ">${icon('x')}</button><h2 id="utility-title">${icon('user')} Góc của bạn</h2><p>Đặt một biệt danh cho góc xem phim của bạn trên thiết bị này.</p><form id="profile-form"><label for="nickname">Biệt danh</label><input type="text" id="nickname" maxlength="24" placeholder="Đạo hữu ẩn danh" value="${escape(profile)}" autocomplete="nickname"><button class="small-btn primary" type="submit">Lưu hồ sơ</button></form><p>${saved.size} tập đã lưu · ${history.size} tập đã mở xem</p>`;

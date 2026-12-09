@@ -27,6 +27,11 @@
     <div class="sidebar-foot"><img src="assets/logo.png" alt=""><span>Hắc Hoá Studio<small>Cùng bạn trong từng thước phim</small></span></div>
   </aside>
   <main id="catalog">
+    <section class="request-banner" aria-labelledby="request-banner-title">
+      <span class="request-banner-icon" data-icon="request"></span>
+      <div><p class="request-eyebrow">BẠN CHỌN PHIM · HẮC HOÁ CHUYỂN NGỮ</p><h1 id="request-banner-title">Có bộ phim bạn muốn được dịch?</h1><p>Gửi tên phim, đường link hoặc ảnh để gợi ý cho Hắc Hoá Studio.</p></div>
+      <button class="small-btn primary" data-request-open>Yêu cầu dịch phim</button>
+    </section>
     <div class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="Tìm kiếm phim, tập phim, nội dung…" aria-label="Tìm kiếm phim"><kbd>/</kbd></div>
     <nav class="type-tabs" aria-label="Loại phim" id="type-tabs"></nav>
     <div class="toolbar">
@@ -40,10 +45,27 @@
     <footer class="footer"><img src="assets/logo.png" alt=""><strong>HẮC HOÁ STUDIO</strong><p>Mỗi thước phim, một thế giới.</p><div><a href="https://www.facebook.com/hachoastudio/reels/" target="_blank" rel="noopener noreferrer">Facebook</a><span>·</span><a href="https://www.youtube.com/@HacHoaStudio1" target="_blank" rel="noopener noreferrer">YouTube</a></div></footer>
   </main>
 </div>
-<nav class="bottom-nav" aria-label="Điều hướng chính"><button data-nav="home" class="active"><span data-icon="film"></span><span>Phim hay</span></button><button data-nav="history"><span data-icon="history"></span><span>Đã xem</span></button><button data-nav="saved"><span data-icon="heart"></span><span>Đã lưu</span></button><a href="https://www.facebook.com/hachoastudio/" target="_blank" rel="noopener noreferrer"><span data-icon="users"></span><span>Cộng đồng</span></a></nav>
+<nav class="bottom-nav" aria-label="Điều hướng chính"><button data-nav="home" class="active"><span data-icon="film"></span><span>Phim hay</span></button><button data-nav="history"><span data-icon="history"></span><span>Đã xem</span></button><button class="request-nav" data-request-open><span data-icon="request"></span><span>Yêu cầu dịch</span></button><button data-nav="saved"><span data-icon="heart"></span><span>Đã lưu</span></button><a href="https://www.facebook.com/hachoastudio/" target="_blank" rel="noopener noreferrer"><span data-icon="users"></span><span>Cộng đồng</span></a></nav>
 <a class="floating-contact" href="https://www.facebook.com/hachoastudio/" target="_blank" rel="noopener noreferrer" aria-label="Ghé thăm fanpage Hắc Hoá Studio"><img src="assets/logo.png" alt=""><span>Đàm đạo</span></a>
 <dialog id="movie-dialog" class="movie-dialog" aria-labelledby="movie-title"></dialog>
 <dialog id="utility-dialog" class="utility-dialog" aria-labelledby="utility-title"></dialog>
+<dialog id="request-dialog" class="request-dialog" aria-labelledby="request-title" aria-describedby="request-intro request-prototype-note">
+  <div class="request-dialog-header"><span class="request-kicker">GÓC ĐỀ XUẤT CỦA BẠN</span><button class="close-dialog" data-close aria-label="Đóng yêu cầu dịch phim"><span data-icon="x"></span></button><h2 id="request-title">Yêu cầu dịch phim</h2><p id="request-intro">Bạn tìm được một bộ phim hay? Chia sẻ với Hắc Hoá nhé.<br>Chỉ cần có tên phim, link hoặc một tấm ảnh là được.</p><p class="request-prototype-note" id="request-prototype-note"><span>BẢN XEM TRƯỚC</span> Tính năng đang được chuẩn bị. Yêu cầu chưa được gửi tới Studio.</p></div>
+  <form id="request-form" class="request-form">
+    <div class="request-field"><label for="request-name">Tên phim</label><input type="text" id="request-name" name="movieName" maxlength="160" placeholder="Tên tiếng Việt, tiếng Trung hoặc tên gốc…"></div>
+    <div class="request-field"><label for="request-link">Link phim</label><input type="url" id="request-link" name="movieLink" maxlength="2000" placeholder="https://…" inputmode="url" aria-describedby="request-link-hint"><small id="request-link-hint">Link YouTube, Facebook, Douyin hoặc trang bạn tìm thấy phim.</small></div>
+    <div class="request-field"><label for="request-images">Ảnh phim <span>(tối đa 3 ảnh)</span></label><label class="request-upload" id="request-dropzone"><input type="file" id="request-images" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="request-image-hint"><span class="upload-symbol" data-icon="image"></span><strong>Chọn ảnh hoặc kéo thả vào đây</strong><span id="request-image-hint">Poster, ảnh nhân vật hoặc ảnh chụp màn hình<br>JPG, PNG, WebP · Tối đa 5 MB mỗi ảnh</span></label><div class="request-image-list" id="request-image-list" aria-label="Ảnh đã chọn"></div></div>
+    <div class="request-field"><label for="request-note">Bạn muốn nhắn gì thêm? <span>(không bắt buộc)</span></label><textarea id="request-note" name="note" rows="3" maxlength="1000" placeholder="Ví dụ: Mình muốn tìm bản dịch trọn bộ, đây là ảnh nhân vật chính…"></textarea></div>
+    <p class="request-error" id="request-error" role="alert" hidden></p>
+    <div class="request-form-footer"><p>Tên phim chưa chính xác cũng không sao,<br>cứ gửi những gì bạn tìm được nhé.</p><button class="small-btn primary" type="submit">Xem trước yêu cầu</button></div>
+  </form>
+  <section class="request-review" id="request-review" aria-labelledby="request-review-title" hidden>
+    <div class="request-review-heading"><span data-icon="check"></span><div><h3 id="request-review-title" tabindex="-1">Yêu cầu của bạn sẽ trông như thế này</h3><p>Đây là bản xem trước, chưa phải xác nhận gửi thành công.</p></div></div>
+    <dl><div id="review-name-row"><dt>Tên phim</dt><dd id="review-name"></dd></div><div id="review-link-row"><dt>Link phim</dt><dd><a id="review-link" target="_blank" rel="noopener noreferrer"></a></dd></div><div id="review-note-row"><dt>Ghi chú</dt><dd id="review-note"></dd></div></dl>
+    <div class="request-review-images" id="request-review-images"></div>
+    <div class="request-review-footer"><button class="small-btn" type="button" id="request-edit">Chỉnh sửa yêu cầu</button><button class="small-btn request-send" type="button" disabled>Gửi yêu cầu · Sắp mở</button></div>
+  </section>
+</dialog>
 <div id="toast" role="status" class="toast"></div>
 <script type="module" src="app.js"></script>
 </body>

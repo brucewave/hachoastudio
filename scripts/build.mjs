@@ -5,7 +5,7 @@ import { movies } from '../data.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.resolve(root, 'dist');
-const publicFiles = ['index.html', 'styles.css', 'app.js', 'data.js', 'assets'];
+const publicFiles = ['index.html', 'styles.css', 'app.js', 'requests.js', 'data.js', 'assets'];
 
 // Fail before touching the existing build if any required source asset is missing.
 for (const file of [...publicFiles, ...movies.map(movie => movie.image)]) {
